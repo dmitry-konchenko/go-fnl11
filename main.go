@@ -104,6 +104,19 @@ func main() {
 	}
 	defer db.Close()
 
+	// создаём таблицу при первом запуске с пустой базой
+	_, err = db.Exec(`CREATE TABLE IF NOT EXISTS parcel (
+		number INTEGER PRIMARY KEY AUTOINCREMENT,
+		client INTEGER NOT NULL,
+		status VARCHAR(128) NOT NULL,
+		address VARCHAR(512) NOT NULL,
+		created_at TEXT NOT NULL
+	)`)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
 	store := NewParcelStore(db)
 	service := NewParcelService(store)
 
